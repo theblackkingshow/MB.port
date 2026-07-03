@@ -727,6 +727,171 @@
 			transform: translate(-50%, 0);
 		}
 
+		.checkout-backdrop {
+			position: fixed;
+			inset: 0;
+			z-index: 40;
+			display: none;
+			background: rgba(8, 23, 33, 0.58);
+			backdrop-filter: blur(10px);
+		}
+
+		body.checkout-open .checkout-backdrop {
+			display: block;
+		}
+
+		.checkout-panel {
+			position: fixed;
+			top: 0;
+			right: 0;
+			z-index: 45;
+			width: min(460px, 100%);
+			height: 100vh;
+			display: flex;
+			flex-direction: column;
+			background: var(--paper);
+			box-shadow: -24px 0 60px rgba(8, 23, 33, 0.24);
+			transform: translateX(105%);
+			transition: transform 240ms ease;
+		}
+
+		body.checkout-open .checkout-panel {
+			transform: translateX(0);
+		}
+
+		.checkout-head {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 18px;
+			padding: 22px;
+			border-bottom: 1px solid var(--line);
+			background: rgba(255, 255, 255, 0.72);
+		}
+
+		.checkout-head h2 {
+			margin: 0;
+			font-family: Georgia, "Times New Roman", serif;
+			font-size: 32px;
+			letter-spacing: 0;
+		}
+
+		.checkout-close {
+			display: grid;
+			place-items: center;
+			width: 40px;
+			height: 40px;
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			background: #ffffff;
+			cursor: pointer;
+			font-weight: 900;
+		}
+
+		.checkout-body {
+			flex: 1;
+			overflow: auto;
+			padding: 22px;
+		}
+
+		.cart-list {
+			display: grid;
+			gap: 12px;
+			margin-bottom: 22px;
+		}
+
+		.cart-line {
+			display: grid;
+			grid-template-columns: 1fr auto;
+			gap: 10px;
+			padding: 14px;
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			background: #ffffff;
+		}
+
+		.cart-line strong,
+		.cart-line span {
+			display: block;
+		}
+
+		.cart-line small {
+			color: var(--muted);
+			font-weight: 800;
+		}
+
+		.remove-item {
+			align-self: start;
+			border: 0;
+			background: transparent;
+			color: var(--coral);
+			cursor: pointer;
+			font-weight: 900;
+		}
+
+		.checkout-empty {
+			padding: 28px;
+			border: 1px dashed rgba(19, 32, 43, 0.24);
+			border-radius: 8px;
+			background: rgba(255, 255, 255, 0.74);
+			color: var(--muted);
+			text-align: center;
+			font-weight: 850;
+		}
+
+		.checkout-form {
+			display: grid;
+			gap: 14px;
+		}
+
+		.checkout-form label {
+			display: grid;
+			gap: 7px;
+			color: var(--ink);
+			font-size: 13px;
+			font-weight: 900;
+		}
+
+		.checkout-form input,
+		.checkout-form select,
+		.checkout-form textarea {
+			width: 100%;
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			padding: 12px;
+			background: #ffffff;
+			color: var(--ink);
+			outline: none;
+		}
+
+		.checkout-form textarea {
+			min-height: 86px;
+			resize: vertical;
+		}
+
+		.checkout-form input:focus,
+		.checkout-form select:focus,
+		.checkout-form textarea:focus {
+			border-color: rgba(17, 97, 80, 0.45);
+			box-shadow: 0 0 0 4px rgba(17, 97, 80, 0.09);
+		}
+
+		.checkout-total {
+			display: flex;
+			justify-content: space-between;
+			gap: 14px;
+			margin: 18px 0;
+			padding: 16px;
+			border-radius: 8px;
+			background: var(--night);
+			color: #ffffff;
+			font-weight: 950;
+		}
+
+		.checkout-total span:last-child {
+			color: var(--gold);
+		}
+
 		.empty {
 			display: none;
 			padding: 30px;
@@ -863,7 +1028,7 @@
 			<section class="hero" aria-label="Moonsoon Bookshop">
 				<div class="hero-inner">
 					<div class="hero-copy">
-						<p class="kicker">Independent bookshop in Nairobi</p>
+						<p class="kicker">Independent bookshop in Kitale</p>
 						<h1>Read deeper. Discover wider.</h1>
 						<p>A warm modern bookshop for African literature, politics, history, fiction, children's books, and thoughtful gifts.</p>
 						<div class="hero-actions">
@@ -916,7 +1081,7 @@
 							<p>Local voices, bold novels, classics, and contemporary stories selected for curious readers.</p>
 							<div class="book-footer">
 								<span class="price">KSh 1,850</span>
-								<button class="add-button" type="button" data-book="African Fiction">Add</button>
+								<button class="add-button" type="button" data-book="African Fiction" data-price="1850">Add</button>
 							</div>
 						</div>
 					</article>
@@ -931,7 +1096,7 @@
 							<p>History, politics, memory, and place for readers who want context behind the headlines.</p>
 							<div class="book-footer">
 								<span class="price">KSh 2,400</span>
-								<button class="add-button" type="button" data-book="Past Forward">Add</button>
+								<button class="add-button" type="button" data-book="Past Forward" data-price="2400">Add</button>
 							</div>
 						</div>
 					</article>
@@ -946,7 +1111,7 @@
 							<p>Bright reads for children, families, and young readers growing their first shelves.</p>
 							<div class="book-footer">
 								<span class="price">KSh 1,250</span>
-								<button class="add-button" type="button" data-book="Little Worlds">Add</button>
+								<button class="add-button" type="button" data-book="Little Worlds" data-price="1250">Add</button>
 							</div>
 						</div>
 					</article>
@@ -961,7 +1126,7 @@
 							<p>Business, finance, economics, and work culture for sharper decisions and bigger ideas.</p>
 							<div class="book-footer">
 								<span class="price">KSh 2,100</span>
-								<button class="add-button" type="button" data-book="Money Moves">Add</button>
+								<button class="add-button" type="button" data-book="Money Moves" data-price="2100">Add</button>
 							</div>
 						</div>
 					</article>
@@ -1043,6 +1208,37 @@
 		</footer>
 	</div>
 
+	<div class="checkout-backdrop" id="checkoutBackdrop"></div>
+	<aside class="checkout-panel" id="checkoutPanel" aria-label="Cart checkout">
+		<div class="checkout-head">
+			<h2>Your cart</h2>
+			<button class="checkout-close" type="button" id="checkoutClose" aria-label="Close cart">×</button>
+		</div>
+		<div class="checkout-body">
+			<div class="cart-list" id="cartList"></div>
+			<div class="checkout-empty" id="checkoutEmpty">Your cart is empty. Add a book to start checkout.</div>
+			<form class="checkout-form" id="checkoutForm">
+				<label>
+					Full name
+					<input type="text" name="name" placeholder="Your name" required>
+				</label>
+				<label>
+					Phone number
+					<input type="tel" name="phone" placeholder="0713 365 419" required>
+				</label>
+				<label>
+					Delivery address
+					<textarea name="address" placeholder="Street, neighbourhood, city" required></textarea>
+				</label>
+				<div class="checkout-total">
+					<span>Total</span>
+					<span id="checkoutTotal">KSh 0</span>
+				</div>
+				<button class="button" type="submit" id="checkoutSubmit" disabled>Place order</button>
+			</form>
+		</div>
+	</aside>
+
 	<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 	<script>
@@ -1055,16 +1251,93 @@
 		const cartCount = document.querySelector("#cartCount");
 		const wishCount = document.querySelector("#wishCount");
 		const toast = document.querySelector("#toast");
-		let cartItems = 0;
+		const checkoutBackdrop = document.querySelector("#checkoutBackdrop");
+		const checkoutClose = document.querySelector("#checkoutClose");
+		const checkoutForm = document.querySelector("#checkoutForm");
+		const cartList = document.querySelector("#cartList");
+		const checkoutEmpty = document.querySelector("#checkoutEmpty");
+		const checkoutTotal = document.querySelector("#checkoutTotal");
+		const checkoutSubmit = document.querySelector("#checkoutSubmit");
+		let cartItems = [];
 		let wishItems = 0;
 		let activeFilter = "all";
 		let toastTimer;
+
+		function formatCurrency(amount) {
+			return `KSh ${amount.toLocaleString()}`;
+		}
+
+		function cartItemCount() {
+			return cartItems.reduce((count, item) => count + item.quantity, 0);
+		}
+
+		function updateCartCount() {
+			cartCount.textContent = cartItemCount();
+		}
+
+		function updateCheckoutList() {
+			const total = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+			cartList.innerHTML = cartItems
+				.map((item) => `
+					<div class="cart-line">
+						<div>
+							<strong>${item.title}</strong>
+							<span>${formatCurrency(item.price)}</span>
+							<small>${item.quantity} × ${formatCurrency(item.price)}</small>
+						</div>
+						<button class="remove-item" type="button" data-title="${item.title}">Remove</button>
+					</div>
+				`)
+				.join("");
+
+			if (!cartItems.length) {
+				checkoutEmpty.style.display = "block";
+				checkoutTotal.textContent = formatCurrency(0);
+				checkoutSubmit.disabled = true;
+				return;
+			}
+
+			checkoutEmpty.style.display = "none";
+			checkoutTotal.textContent = formatCurrency(total);
+			checkoutSubmit.disabled = false;
+
+			document.querySelectorAll(".remove-item").forEach((button) => {
+				button.addEventListener("click", () => {
+					const title = button.dataset.title;
+					cartItems = cartItems.filter((item) => item.title !== title);
+					updateCartCount();
+					updateCheckoutList();
+					showToast(`${title} removed from cart`);
+				});
+			});
+		}
 
 		function showToast(message) {
 			clearTimeout(toastTimer);
 			toast.textContent = message;
 			toast.classList.add("show");
 			toastTimer = setTimeout(() => toast.classList.remove("show"), 1900);
+		}
+
+		function addToCart(title, price) {
+			const existing = cartItems.find((item) => item.title === title);
+			if (existing) {
+				existing.quantity += 1;
+			} else {
+				cartItems.push({ title, price, quantity: 1 });
+			}
+			updateCartCount();
+			showToast(`${title} added to cart`);
+		}
+
+		function openCheckout() {
+			body.classList.add("checkout-open");
+			updateCheckoutList();
+		}
+
+		function closeCheckout() {
+			body.classList.remove("checkout-open");
 		}
 
 		function filterBooks() {
@@ -1105,20 +1378,30 @@
 
 		document.querySelectorAll(".add-button").forEach((button) => {
 			button.addEventListener("click", () => {
-				cartItems += 1;
-				cartCount.textContent = cartItems;
-				showToast(`${button.dataset.book} added to cart`);
+				addToCart(button.dataset.book, Number(button.dataset.price) || 0);
+				updateCheckoutList();
 			});
 		});
 
-		document.querySelector("#wishButton").addEventListener("click", () => {
-			wishItems += 1;
-			wishCount.textContent = wishItems;
-			showToast("Saved to wishlist");
-		});
+		checkoutClose.addEventListener("click", closeCheckout);
+		checkoutBackdrop.addEventListener("click", closeCheckout);
 
 		document.querySelector("#cartButton").addEventListener("click", () => {
-			showToast(cartItems ? `${cartItems} item(s) in your cart` : "Your cart is empty");
+			if (cartItemCount()) {
+				openCheckout();
+			} else {
+				showToast("Your cart is empty");
+			}
+		});
+
+		checkoutForm.addEventListener("submit", (event) => {
+			event.preventDefault();
+			closeCheckout();
+			checkoutForm.reset();
+			cartItems = [];
+			updateCartCount();
+			updateCheckoutList();
+			showToast("Thanks! Your order is confirmed.");
 		});
 
 		document.querySelector("#newsletterForm").addEventListener("submit", (event) => {
