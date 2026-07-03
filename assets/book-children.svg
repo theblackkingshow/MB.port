@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="900" viewBox="0 0 640 900" role="img" aria-labelledby="title desc">
+  <title id="title">Children's Books Cover</title>
+  <desc id="desc">A playful children's book cover with friendly moon, stars, and colorful book shapes.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#60c7d9"/>
+      <stop offset="0.55" stop-color="#f9d06f"/>
+      <stop offset="1" stop-color="#f07e5f"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="900" rx="34" fill="#14293b"/>
+  <rect x="34" y="34" width="572" height="832" rx="24" fill="url(#sky)"/>
+  <circle cx="460" cy="186" r="76" fill="#fff6cf"/>
+  <circle cx="492" cy="162" r="70" fill="#60c7d9"/>
+  <g fill="#fff6cf">
+    <path d="M138 190 l10 24 26 2 -20 16 6 26 -22 -14 -22 14 6 -26 -20 -16 26 -2z"/>
+    <path d="M516 320 l8 18 20 1 -15 13 4 20 -17 -10 -17 10 4 -20 -15 -13 20 -1z"/>
+  </g>
+  <rect x="118" y="510" width="92" height="238" rx="12" fill="#163d52" transform="rotate(-8 164 629)"/>
+  <rect x="236" y="460" width="106" height="286" rx="12" fill="#f7f1df" transform="rotate(4 289 603)"/>
+  <rect x="376" y="520" width="92" height="228" rx="12" fill="#bd4d42" transform="rotate(9 422 634)"/>
+  <path d="M96 760 C206 704 298 792 410 736 C472 704 526 716 606 748 L606 866 L34 866 L34 786 Z" fill="#173b46"/>
+  <text x="78" y="126" fill="#173b46" font-family="Arial, sans-serif" font-size="30" font-weight="900" letter-spacing="4">YOUNG READERS</text>
+  <text x="78" y="242" fill="#173b46" font-family="Georgia, serif" font-size="78" font-weight="700">Little</text>
+  <text x="78" y="322" fill="#173b46" font-family="Georgia, serif" font-size="78" font-weight="700">Worlds</text>
+  <text x="90" y="815" fill="#fff6cf" font-family="Arial, sans-serif" font-size="28" font-weight="900" letter-spacing="2">READ  DREAM  GROW</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="900" viewBox="0 0 640 900" role="img" aria-labelledby="title desc">
+  <title id="title">African Fiction Book Cover</title>
+  <desc id="desc">A modern illustrated book cover with warm sunset colors, abstract landscape, and Moonsoon Bookshop styling.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3a23a"/>
+      <stop offset="0.48" stop-color="#b94b3d"/>
+      <stop offset="1" stop-color="#142f3c"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff2b7"/>
+      <stop offset="1" stop-color="#e3a638"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="900" rx="34" fill="#101820"/>
+  <rect x="34" y="34" width="572" height="832" rx="24" fill="url(#bg)"/>
+  <circle cx="454" cy="220" r="84" fill="url(#sun)" opacity=".95"/>
+  <path d="M34 602 C150 530 238 608 338 558 C434 510 512 442 606 498 L606 866 L34 866 Z" fill="#143f43" opacity=".93"/>
+  <path d="M34 690 C132 620 246 680 340 624 C444 562 516 596 606 544 L606 866 L34 866 Z" fill="#0d242f"/>
+  <path d="M116 466 C152 374 230 326 318 336 C414 348 486 414 518 508" fill="none" stroke="#ffe9b1" stroke-width="18" stroke-linecap="round" opacity=".74"/>
+  <path d="M196 538 C250 494 302 488 362 520" fill="none" stroke="#ffd36f" stroke-width="10" stroke-linecap="round"/>
+  <text x="84" y="118" fill="#fff8df" font-family="Georgia, serif" font-size="34" letter-spacing="4">MOONSOON PICKS</text>
+  <text x="84" y="202" fill="#fff8df" font-family="Georgia, serif" font-size="72" font-weight="700">African</text>
+  <text x="84" y="278" fill="#fff8df" font-family="Georgia, serif" font-size="72" font-weight="700">Fiction</text>
+  <text x="84" y="786" fill="#ffd36f" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="2">STORIES THAT TRAVEL</text>
+</svg>

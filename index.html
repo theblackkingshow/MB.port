@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Moonsoon Bookshop</title>
+	<meta name="description" content="Moonsoon Bookshop - a modern independent bookshop experience with African literature, history, fiction, children's books, gift cards, and delivery.">
+	<style>
+		:root {
+			--ink: #13202b;
+			--muted: #5d6a72;
+			--paper: #fff9ec;
+			--surface: #ffffff;
+			--line: rgba(19, 32, 43, 0.12);
+			--night: #0f2635;
+			--forest: #116150;
+			--gold: #d7a13b;
+			--coral: #c85c49;
+			--sky: #48aac0;
+			--shadow: 0 20px 55px rgba(15, 38, 53, 0.13);
+			font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		html {
+			scroll-behavior: smooth;
+		}
+
+		body {
+			margin: 0;
+			color: var(--ink);
+			background:
+				linear-gradient(135deg, rgba(72, 170, 192, 0.12), transparent 28%),
+				linear-gradient(315deg, rgba(215, 161, 59, 0.16), transparent 34%),
+				var(--paper);
+		}
+
+		body.menu-open {
+			overflow: hidden;
+		}
+
+		img {
+			max-width: 100%;
+			display: block;
+		}
+
+		a {
+			color: inherit;
+			text-decoration: none;
+		}
+
+		button,
+		input {
+			font: inherit;
+		}
+
+		.page-shell {
+			min-height: 100vh;
+			overflow: hidden;
+		}
+
+		.top-strip {
+			display: flex;
+			justify-content: center;
+			gap: 24px;
+			padding: 9px 18px;
+			background: var(--night);
+			color: rgba(255, 255, 255, 0.86);
+			font-size: 13px;
+		}
+
+		.navbar {
+			position: sticky;
+			top: 0;
+			z-index: 20;
+			background: rgba(255, 249, 236, 0.9);
+			backdrop-filter: blur(16px);
+			border-bottom: 1px solid var(--line);
+		}
+
+		.navbar-inner {
+			width: min(1180px, calc(100% - 32px));
+			margin: 0 auto;
+			min-height: 82px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 20px;
+		}
+
+		.brand {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			font-weight: 900;
+			letter-spacing: 0.02em;
+		}
+
+		.brand img {
+			width: 54px;
+			height: 54px;
+			object-fit: cover;
+			border-radius: 50%;
+			border: 2px solid rgba(215, 161, 59, 0.48);
+		}
+
+		.brand span {
+			display: block;
+			font-size: 18px;
+			line-height: 1;
+		}
+
+		.brand small {
+			display: block;
+			margin-top: 4px;
+			color: var(--muted);
+			font-size: 12px;
+			font-weight: 800;
+			letter-spacing: 0.14em;
+			text-transform: uppercase;
+		}
+
+		.nav-links {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.nav-links a {
+			padding: 10px 12px;
+			color: #263744;
+			font-size: 14px;
+			font-weight: 800;
+		}
+
+		.nav-links a:hover {
+			color: var(--forest);
+		}
+
+		.nav-actions {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.icon-button,
+		.menu-button {
+			display: inline-grid;
+			place-items: center;
+			width: 42px;
+			height: 42px;
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			background: var(--surface);
+			color: var(--ink);
+			cursor: pointer;
+			position: relative;
+		}
+
+		.icon-button:hover,
+		.menu-button:hover {
+			border-color: rgba(17, 97, 80, 0.35);
+			color: var(--forest);
+		}
+
+		.menu-button {
+			display: none;
+		}
+
+		.badge {
+			position: absolute;
+			right: -7px;
+			top: -7px;
+			display: grid;
+			place-items: center;
+			min-width: 21px;
+			height: 21px;
+			padding: 0 6px;
+			border-radius: 999px;
+			background: var(--gold);
+			color: #121212;
+			font-size: 12px;
+			font-weight: 900;
+		}
+
+		.hero {
+			position: relative;
+			min-height: calc(100vh - 116px);
+			display: grid;
+			align-items: end;
+			isolation: isolate;
+		}
+
+		.hero:before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -2;
+			background:
+				linear-gradient(90deg, rgba(15, 38, 53, 0.94), rgba(15, 38, 53, 0.68) 42%, rgba(15, 38, 53, 0.16)),
+				url("mb-logo.jpeg") center / cover no-repeat;
+		}
+
+		.hero:after {
+			content: "";
+			position: absolute;
+			inset: auto 0 0;
+			height: 160px;
+			z-index: -1;
+			background: linear-gradient(0deg, var(--paper), transparent);
+		}
+
+		.hero-inner {
+			width: min(1180px, calc(100% - 32px));
+			margin: 0 auto;
+			padding: 82px 0 118px;
+			display: grid;
+			grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.7fr);
+			gap: 34px;
+			align-items: end;
+		}
+
+		.hero-copy {
+			color: #fffaf0;
+		}
+
+		.kicker {
+			margin: 0 0 16px;
+			color: var(--gold);
+			font-size: 13px;
+			font-weight: 900;
+			letter-spacing: 0.18em;
+			text-transform: uppercase;
+		}
+
+		h1 {
+			max-width: 790px;
+			margin: 0;
+			font-family: Georgia, "Times New Roman", serif;
+			font-size: clamp(48px, 8vw, 110px);
+			line-height: 0.88;
+			letter-spacing: 0;
+		}
+
+		.hero-copy p {
+			max-width: 610px;
+			margin: 24px 0 0;
+			color: rgba(255, 250, 240, 0.82);
+			font-size: clamp(17px, 2vw, 22px);
+			line-height: 1.55;
+		}
+
+		.hero-actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 12px;
+			margin-top: 30px;
+		}
+
+		.button {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 10px;
+			min-height: 48px;
+			padding: 0 18px;
+			border: 0;
+			border-radius: 8px;
+			background: var(--forest);
+			color: #ffffff;
+			font-weight: 900;
+			cursor: pointer;
+			box-shadow: 0 16px 30px rgba(17, 97, 80, 0.25);
+		}
+
+		.button:hover {
+			background: #0d4d41;
+			color: #ffffff;
+		}
+
+		.button.secondary {
+			background: rgba(255, 255, 255, 0.12);
+			border: 1px solid rgba(255, 255, 255, 0.28);
+			box-shadow: none;
+		}
+
+		.button.light {
+			background: #ffffff;
+			color: var(--ink);
+			box-shadow: inset 0 0 0 1px var(--line);
+		}
+
+		.hero-panel {
+			background: rgba(255, 249, 236, 0.92);
+			border: 1px solid rgba(255, 255, 255, 0.55);
+			border-radius: 8px;
+			box-shadow: var(--shadow);
+			padding: 16px;
+		}
+
+		.hero-panel img {
+			width: 100%;
+			aspect-ratio: 4 / 3;
+			object-fit: cover;
+			border-radius: 6px;
+		}
+
+		.hero-panel-body {
+			padding: 18px 4px 4px;
+		}
+
+		.hero-panel-body strong {
+			display: block;
+			font-size: 20px;
+		}
+
+		.hero-panel-body span {
+			display: block;
+			margin-top: 8px;
+			color: var(--muted);
+			line-height: 1.55;
+		}
+
+		.section {
+			width: min(1180px, calc(100% - 32px));
+			margin: 0 auto;
+			padding: 86px 0;
+		}
+
+		.section-head {
+			display: flex;
+			align-items: end;
+			justify-content: space-between;
+			gap: 24px;
+			margin-bottom: 28px;
+		}
+
+		.section-title {
+			margin: 0;
+			font-family: Georgia, "Times New Roman", serif;
+			font-size: clamp(34px, 5vw, 60px);
+			line-height: 0.98;
+			letter-spacing: 0;
+		}
+
+		.section-text {
+			max-width: 520px;
+			margin: 12px 0 0;
+			color: var(--muted);
+			line-height: 1.65;
+		}
+
+		.tools {
+			display: grid;
+			grid-template-columns: minmax(260px, 1fr) auto;
+			gap: 14px;
+			margin-bottom: 22px;
+		}
+
+		.search-box {
+			position: relative;
+		}
+
+		.search-box input {
+			width: 100%;
+			min-height: 50px;
+			padding: 0 16px 0 46px;
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			background: #ffffff;
+			color: var(--ink);
+			outline: none;
+		}
+
+		.search-box input:focus {
+			border-color: rgba(17, 97, 80, 0.45);
+			box-shadow: 0 0 0 4px rgba(17, 97, 80, 0.09);
+		}
+
+		.search-box span {
+			position: absolute;
+			left: 16px;
+			top: 50%;
+			transform: translateY(-50%);
+			color: var(--forest);
+			font-weight: 900;
+		}
+
+		.filter-row {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+		}
+
+		.chip {
+			min-height: 42px;
+			padding: 0 14px;
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			background: #ffffff;
+			color: var(--ink);
+			font-weight: 850;
+			cursor: pointer;
+		}
+
+		.chip.active,
+		.chip:hover {
+			background: var(--night);
+			color: #ffffff;
+			border-color: var(--night);
+		}
+
+		.book-grid {
+			display: grid;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 18px;
+		}
+
+		.book-card {
+			display: flex;
+			flex-direction: column;
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			background: rgba(255, 255, 255, 0.9);
+			box-shadow: 0 14px 34px rgba(15, 38, 53, 0.08);
+			overflow: hidden;
+			transform: translateY(0);
+			transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+		}
+
+		.book-card:hover {
+			transform: translateY(-8px);
+			border-color: rgba(17, 97, 80, 0.35);
+			box-shadow: var(--shadow);
+		}
+
+		.cover {
+			position: relative;
+			padding: 18px;
+			background:
+				linear-gradient(135deg, rgba(215, 161, 59, 0.16), transparent),
+				#f5ecdc;
+		}
+
+		.cover img {
+			width: 100%;
+			aspect-ratio: 3 / 4.15;
+			object-fit: cover;
+			border-radius: 6px;
+			box-shadow: 0 18px 26px rgba(15, 38, 53, 0.2);
+			transition: transform 260ms ease;
+		}
+
+		.book-card:hover .cover img {
+			transform: rotate(-1.5deg) scale(1.03);
+		}
+
+		.tag {
+			position: absolute;
+			left: 26px;
+			top: 26px;
+			padding: 7px 9px;
+			border-radius: 999px;
+			background: rgba(255, 255, 255, 0.9);
+			color: var(--night);
+			font-size: 12px;
+			font-weight: 900;
+		}
+
+		.book-info {
+			display: flex;
+			flex-direction: column;
+			flex: 1;
+			padding: 18px;
+		}
+
+		.book-info h3 {
+			margin: 0;
+			font-size: 19px;
+			line-height: 1.16;
+		}
+
+		.book-info p {
+			margin: 10px 0 18px;
+			color: var(--muted);
+			font-size: 14px;
+			line-height: 1.55;
+		}
+
+		.book-footer {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 10px;
+			margin-top: auto;
+		}
+
+		.price {
+			font-weight: 950;
+			color: var(--forest);
+		}
+
+		.add-button {
+			min-height: 38px;
+			padding: 0 12px;
+			border: 0;
+			border-radius: 8px;
+			background: var(--night);
+			color: #ffffff;
+			font-size: 13px;
+			font-weight: 900;
+			cursor: pointer;
+		}
+
+		.add-button:hover {
+			background: var(--forest);
+		}
+
+		.story-band {
+			background:
+				linear-gradient(90deg, rgba(15, 38, 53, 0.92), rgba(15, 38, 53, 0.74)),
+				url("mb-logo.jpeg") center / cover no-repeat;
+			color: #ffffff;
+		}
+
+		.story-grid {
+			width: min(1180px, calc(100% - 32px));
+			margin: 0 auto;
+			padding: 86px 0;
+			display: grid;
+			grid-template-columns: 0.9fr 1.1fr;
+			gap: 34px;
+			align-items: center;
+		}
+
+		.story-image {
+			border-radius: 8px;
+			overflow: hidden;
+			box-shadow: var(--shadow);
+		}
+
+		.story-image img {
+			width: 100%;
+			aspect-ratio: 1 / 1;
+			object-fit: cover;
+		}
+
+		.story-copy h2 {
+			margin: 0;
+			font-family: Georgia, "Times New Roman", serif;
+			font-size: clamp(36px, 5vw, 64px);
+			line-height: 0.95;
+		}
+
+		.story-copy p {
+			max-width: 620px;
+			color: rgba(255, 255, 255, 0.78);
+			line-height: 1.7;
+			font-size: 17px;
+		}
+
+		.stats {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 12px;
+			margin-top: 28px;
+		}
+
+		.stat {
+			padding: 18px;
+			border: 1px solid rgba(255, 255, 255, 0.16);
+			border-radius: 8px;
+			background: rgba(255, 255, 255, 0.08);
+		}
+
+		.stat strong {
+			display: block;
+			color: var(--gold);
+			font-size: 28px;
+		}
+
+		.stat span {
+			color: rgba(255, 255, 255, 0.76);
+			font-size: 13px;
+			font-weight: 800;
+			text-transform: uppercase;
+			letter-spacing: 0.08em;
+		}
+
+		.service-grid {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 18px;
+		}
+
+		.service {
+			padding: 26px;
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			background: rgba(255, 255, 255, 0.82);
+		}
+
+		.service b {
+			display: grid;
+			place-items: center;
+			width: 48px;
+			height: 48px;
+			margin-bottom: 26px;
+			border-radius: 8px;
+			background: rgba(215, 161, 59, 0.18);
+			color: var(--night);
+			font-size: 22px;
+		}
+
+		.service h3 {
+			margin: 0 0 10px;
+			font-size: 22px;
+		}
+
+		.service p {
+			margin: 0;
+			color: var(--muted);
+			line-height: 1.65;
+		}
+
+		.newsletter {
+			display: grid;
+			grid-template-columns: 1fr auto;
+			gap: 18px;
+			align-items: center;
+			padding: 34px;
+			border-radius: 8px;
+			background: var(--night);
+			color: #ffffff;
+			overflow: hidden;
+			position: relative;
+		}
+
+		.newsletter:after {
+			content: "";
+			position: absolute;
+			right: -80px;
+			top: -90px;
+			width: 220px;
+			height: 220px;
+			border-radius: 50%;
+			background: rgba(215, 161, 59, 0.25);
+		}
+
+		.newsletter h2 {
+			margin: 0;
+			font-family: Georgia, "Times New Roman", serif;
+			font-size: clamp(28px, 4vw, 48px);
+		}
+
+		.newsletter p {
+			margin: 10px 0 0;
+			color: rgba(255, 255, 255, 0.72);
+		}
+
+		.newsletter form {
+			position: relative;
+			z-index: 1;
+			display: flex;
+			gap: 10px;
+		}
+
+		.newsletter input {
+			width: min(340px, 48vw);
+			min-height: 48px;
+			border: 1px solid rgba(255, 255, 255, 0.22);
+			border-radius: 8px;
+			padding: 0 14px;
+			background: rgba(255, 255, 255, 0.1);
+			color: #ffffff;
+			outline: none;
+		}
+
+		.newsletter input::placeholder {
+			color: rgba(255, 255, 255, 0.62);
+		}
+
+		.footer {
+			background: #081721;
+			color: rgba(255, 255, 255, 0.72);
+			padding: 38px 0;
+		}
+
+		.footer-inner {
+			width: min(1180px, calc(100% - 32px));
+			margin: 0 auto;
+			display: flex;
+			justify-content: space-between;
+			gap: 24px;
+			align-items: center;
+		}
+
+		.footer-links {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 16px;
+		}
+
+		.footer-links a:hover {
+			color: #ffffff;
+		}
+
+		.toast {
+			position: fixed;
+			left: 50%;
+			bottom: 22px;
+			z-index: 50;
+			transform: translate(-50%, 120px);
+			padding: 13px 18px;
+			border-radius: 8px;
+			background: var(--night);
+			color: #ffffff;
+			box-shadow: var(--shadow);
+			font-weight: 850;
+			transition: transform 220ms ease;
+		}
+
+		.toast.show {
+			transform: translate(-50%, 0);
+		}
+
+		.empty {
+			display: none;
+			padding: 30px;
+			border: 1px dashed rgba(19, 32, 43, 0.24);
+			border-radius: 8px;
+			background: rgba(255, 255, 255, 0.7);
+			color: var(--muted);
+			text-align: center;
+			font-weight: 800;
+		}
+
+		@media (max-width: 980px) {
+			.hero-inner,
+			.story-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.book-grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+
+			.service-grid,
+			.stats {
+				grid-template-columns: 1fr;
+			}
+
+			.newsletter {
+				grid-template-columns: 1fr;
+			}
+		}
+
+		@media (max-width: 760px) {
+			.top-strip {
+				display: none;
+			}
+
+			.menu-button {
+				display: inline-grid;
+			}
+
+			.nav-links {
+				position: fixed;
+				inset: 82px 16px auto;
+				display: none;
+				flex-direction: column;
+				align-items: stretch;
+				padding: 12px;
+				border: 1px solid var(--line);
+				border-radius: 8px;
+				background: var(--surface);
+				box-shadow: var(--shadow);
+			}
+
+			body.menu-open .nav-links {
+				display: flex;
+			}
+
+			.nav-links a {
+				padding: 14px;
+			}
+
+			.hero {
+				min-height: auto;
+			}
+
+			.hero-inner {
+				padding: 58px 0 78px;
+			}
+
+			.hero-panel {
+				display: none;
+			}
+
+			.section {
+				padding: 58px 0;
+			}
+
+			.section-head,
+			.footer-inner {
+				display: block;
+			}
+
+			.tools {
+				grid-template-columns: 1fr;
+			}
+
+			.book-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.newsletter form {
+				display: grid;
+			}
+
+			.newsletter input {
+				width: 100%;
+			}
+
+			.footer-links {
+				margin-top: 20px;
+			}
+		}
+	</style>
+</head>
+<body>
+	<div class="page-shell">
+		<div class="top-strip">
+			<span>Open Mon-Fri 9am-5pm, Sat 9am-3pm</span>
+			<span>Country-wide delivery</span>
+			<span>WhatsApp: 0713 365 419</span>
+		</div>
+
+		<header class="navbar">
+			<div class="navbar-inner">
+				<a class="brand" href="#home" aria-label="Moonsoon Bookshop home">
+					<img src="logo-small.png" alt="Moonsoon Bookshop logo">
+					<span>Moonsoon<small>Bookshop</small></span>
+				</a>
+				<nav class="nav-links" aria-label="Primary navigation">
+					<a href="#books">Books</a>
+					<a href="#story">Our Story</a>
+					<a href="#services">Services</a>
+					<a href="#newsletter">Updates</a>
+				</nav>
+				<div class="nav-actions">
+					<button class="icon-button" id="wishButton" type="button" aria-label="Wishlist">♡<span class="badge" id="wishCount">0</span></button>
+					<button class="icon-button" id="cartButton" type="button" aria-label="Cart">🛍<span class="badge" id="cartCount">0</span></button>
+					<button class="menu-button" id="menuButton" type="button" aria-label="Open menu">☰</button>
+				</div>
+			</div>
+		</header>
+
+		<main id="home">
+			<section class="hero" aria-label="Moonsoon Bookshop">
+				<div class="hero-inner">
+					<div class="hero-copy">
+						<p class="kicker">Independent bookshop in Nairobi</p>
+						<h1>Read deeper. Discover wider.</h1>
+						<p>A warm modern bookshop for African literature, politics, history, fiction, children's books, and thoughtful gifts.</p>
+						<div class="hero-actions">
+							<a class="button" href="#books">Explore books</a>
+							<a class="button secondary" href="#services">Delivery and gifts</a>
+						</div>
+					</div>
+					<aside class="hero-panel" aria-label="Featured shop image">
+						<img src="mb-logo.jpeg" alt="Moonsoon Bookshop sign inside a bookshop">
+						<div class="hero-panel-body">
+							<strong>Moonsoon Bookshop</strong>
+							<span>Curated shelves, local voices, lively conversations, and books that stay with you.</span>
+						</div>
+					</aside>
+				</div>
+			</section>
+
+			<section class="section" id="books">
+				<div class="section-head">
+					<div>
+						<p class="kicker">Curated shelf</p>
+						<h2 class="section-title">Featured books</h2>
+						<p class="section-text">Search, filter, and add books to your cart. These covers are local project assets, so the page stays complete even offline.</p>
+					</div>
+					<a class="button light" href="#newsletter">Get new arrivals</a>
+				</div>
+
+				<div class="tools" aria-label="Book controls">
+					<label class="search-box">
+						<span>⌕</span>
+						<input id="searchInput" type="search" placeholder="Search by title, category, or description">
+					</label>
+					<div class="filter-row" role="list" aria-label="Book categories">
+						<button class="chip active" type="button" data-filter="all">All</button>
+						<button class="chip" type="button" data-filter="fiction">Fiction</button>
+						<button class="chip" type="button" data-filter="history">History</button>
+						<button class="chip" type="button" data-filter="children">Children</button>
+						<button class="chip" type="button" data-filter="business">Business</button>
+					</div>
+				</div>
+
+				<div class="book-grid" id="bookGrid">
+					<article class="book-card" data-category="fiction" data-title="African Fiction Stories that Travel" data-description="local voices classics fiction literature">
+						<div class="cover">
+							<img src="assets/book-african-fiction.svg" alt="African Fiction book cover">
+							<span class="tag">Fiction</span>
+						</div>
+						<div class="book-info">
+							<h3>African Fiction</h3>
+							<p>Local voices, bold novels, classics, and contemporary stories selected for curious readers.</p>
+							<div class="book-footer">
+								<span class="price">KSh 1,850</span>
+								<button class="add-button" type="button" data-book="African Fiction">Add</button>
+							</div>
+						</div>
+					</article>
+
+					<article class="book-card" data-category="history" data-title="Past Forward Kenyan History" data-description="history politics memory kenyan african affairs">
+						<div class="cover">
+							<img src="assets/book-history.svg" alt="Kenyan History book cover">
+							<span class="tag">History</span>
+						</div>
+						<div class="book-info">
+							<h3>Past Forward</h3>
+							<p>History, politics, memory, and place for readers who want context behind the headlines.</p>
+							<div class="book-footer">
+								<span class="price">KSh 2,400</span>
+								<button class="add-button" type="button" data-book="Past Forward">Add</button>
+							</div>
+						</div>
+					</article>
+
+					<article class="book-card" data-category="children" data-title="Little Worlds Young Readers" data-description="children young readers family kids imagination">
+						<div class="cover">
+							<img src="assets/book-children.svg" alt="Children's books cover">
+							<span class="tag">Children</span>
+						</div>
+						<div class="book-info">
+							<h3>Little Worlds</h3>
+							<p>Bright reads for children, families, and young readers growing their first shelves.</p>
+							<div class="book-footer">
+								<span class="price">KSh 1,250</span>
+								<button class="add-button" type="button" data-book="Little Worlds">Add</button>
+							</div>
+						</div>
+					</article>
+
+					<article class="book-card" data-category="business" data-title="Money Moves Business Finance" data-description="business finance culture work economics">
+						<div class="cover">
+							<img src="assets/book-business.svg" alt="Business and finance book cover">
+							<span class="tag">Business</span>
+						</div>
+						<div class="book-info">
+							<h3>Money Moves</h3>
+							<p>Business, finance, economics, and work culture for sharper decisions and bigger ideas.</p>
+							<div class="book-footer">
+								<span class="price">KSh 2,100</span>
+								<button class="add-button" type="button" data-book="Money Moves">Add</button>
+							</div>
+						</div>
+					</article>
+				</div>
+				<div class="empty" id="emptyState">No books match that search yet.</div>
+			</section>
+
+			<section class="story-band" id="story">
+				<div class="story-grid">
+					<div class="story-image">
+						<img src="mb-logo.jpeg" alt="Moonsoon Bookshop interior with sign and shelves">
+					</div>
+					<div class="story-copy">
+						<p class="kicker">A shop with atmosphere</p>
+						<h2>Books, conversation, and a little moonlight.</h2>
+						<p>Moonsoon Bookshop brings together serious readers, gift hunters, students, children, and anyone who likes finding a book they did not know they needed.</p>
+						<div class="stats">
+							<div class="stat"><strong>30+</strong><span>Categories</span></div>
+							<div class="stat"><strong>24/7</strong><span>Online browsing</span></div>
+							<div class="stat"><strong>KE</strong><span>Delivery</span></div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="section" id="services">
+				<div class="section-head">
+					<div>
+						<p class="kicker">What you can do</p>
+						<h2 class="section-title">Shop your way</h2>
+					</div>
+				</div>
+				<div class="service-grid">
+					<article class="service">
+						<b>01</b>
+						<h3>Order online</h3>
+						<p>Browse categories, search fast, and add titles to your cart from any device.</p>
+					</article>
+					<article class="service">
+						<b>02</b>
+						<h3>Send a gift</h3>
+						<p>Choose a thoughtful read or send a gift card for the reader who knows exactly what they want.</p>
+					</article>
+					<article class="service">
+						<b>03</b>
+						<h3>Get delivery</h3>
+						<p>Country-wide delivery makes it easy to keep your shelf growing wherever you are.</p>
+					</article>
+				</div>
+			</section>
+
+			<section class="section" id="newsletter">
+				<div class="newsletter">
+					<div>
+						<h2>Get the next shelf drop.</h2>
+						<p>Join updates for new arrivals, staff picks, and reading events.</p>
+					</div>
+					<form id="newsletterForm">
+						<input type="email" placeholder="Email address" aria-label="Email address" required>
+						<button class="button" type="submit">Join list</button>
+					</form>
+				</div>
+			</section>
+		</main>
+
+		<footer class="footer">
+			<div class="footer-inner">
+				<div>
+					<strong>Moonsoon Bookshop</strong><br>
+					<span>All rights reserved.</span>
+				</div>
+				<div class="footer-links">
+					<a href="#books">Books</a>
+					<a href="#story">Story</a>
+					<a href="#services">Services</a>
+					<a href="https://wa.me/254713365419">WhatsApp</a>
+				</div>
+			</div>
+		</footer>
+	</div>
+
+	<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+	<script>
+		const body = document.body;
+		const menuButton = document.querySelector("#menuButton");
+		const searchInput = document.querySelector("#searchInput");
+		const chips = Array.from(document.querySelectorAll(".chip"));
+		const cards = Array.from(document.querySelectorAll(".book-card"));
+		const emptyState = document.querySelector("#emptyState");
+		const cartCount = document.querySelector("#cartCount");
+		const wishCount = document.querySelector("#wishCount");
+		const toast = document.querySelector("#toast");
+		let cartItems = 0;
+		let wishItems = 0;
+		let activeFilter = "all";
+		let toastTimer;
+
+		function showToast(message) {
+			clearTimeout(toastTimer);
+			toast.textContent = message;
+			toast.classList.add("show");
+			toastTimer = setTimeout(() => toast.classList.remove("show"), 1900);
+		}
+
+		function filterBooks() {
+			const query = searchInput.value.trim().toLowerCase();
+			let visible = 0;
+
+			cards.forEach((card) => {
+				const category = card.dataset.category;
+				const haystack = `${card.dataset.title} ${card.dataset.description}`.toLowerCase();
+				const matchesFilter = activeFilter === "all" || category === activeFilter;
+				const matchesSearch = !query || haystack.includes(query);
+				const shouldShow = matchesFilter && matchesSearch;
+				card.style.display = shouldShow ? "" : "none";
+				if (shouldShow) visible += 1;
+			});
+
+			emptyState.style.display = visible ? "none" : "block";
+		}
+
+		menuButton.addEventListener("click", () => {
+			body.classList.toggle("menu-open");
+		});
+
+		document.querySelectorAll(".nav-links a").forEach((link) => {
+			link.addEventListener("click", () => body.classList.remove("menu-open"));
+		});
+
+		chips.forEach((chip) => {
+			chip.addEventListener("click", () => {
+				chips.forEach((item) => item.classList.remove("active"));
+				chip.classList.add("active");
+				activeFilter = chip.dataset.filter;
+				filterBooks();
+			});
+		});
+
+		searchInput.addEventListener("input", filterBooks);
+
+		document.querySelectorAll(".add-button").forEach((button) => {
+			button.addEventListener("click", () => {
+				cartItems += 1;
+				cartCount.textContent = cartItems;
+				showToast(`${button.dataset.book} added to cart`);
+			});
+		});
+
+		document.querySelector("#wishButton").addEventListener("click", () => {
+			wishItems += 1;
+			wishCount.textContent = wishItems;
+			showToast("Saved to wishlist");
+		});
+
+		document.querySelector("#cartButton").addEventListener("click", () => {
+			showToast(cartItems ? `${cartItems} item(s) in your cart` : "Your cart is empty");
+		});
+
+		document.querySelector("#newsletterForm").addEventListener("submit", (event) => {
+			event.preventDefault();
+			event.currentTarget.reset();
+			showToast("Thanks. You are on the list.");
+		});
+	</script>
+</body>
+</html>

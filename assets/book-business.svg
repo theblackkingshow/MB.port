@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="900" viewBox="0 0 640 900" role="img" aria-labelledby="title desc">
+  <title id="title">Business and Finance Book Cover</title>
+  <desc id="desc">A sharp business book cover with city-grid forms and confident modern typography.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#102534"/>
+      <stop offset="0.58" stop-color="#166154"/>
+      <stop offset="1" stop-color="#d59b35"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="900" rx="34" fill="#0e1c28"/>
+  <rect x="34" y="34" width="572" height="832" rx="24" fill="url(#bg)"/>
+  <g opacity=".24" stroke="#fff8df" stroke-width="3">
+    <path d="M92 520 H548"/>
+    <path d="M92 590 H548"/>
+    <path d="M92 660 H548"/>
+    <path d="M150 430 V760"/>
+    <path d="M250 390 V760"/>
+    <path d="M350 440 V760"/>
+    <path d="M450 350 V760"/>
+  </g>
+  <path d="M108 688 L216 584 L300 628 L454 448 L540 496" fill="none" stroke="#fff8df" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M108 688 L216 584 L300 628 L454 448 L540 496" fill="none" stroke="#d59b35" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="82" y="122" fill="#fff8df" font-family="Arial, sans-serif" font-size="30" font-weight="900" letter-spacing="5">BUSINESS</text>
+  <text x="82" y="232" fill="#fff8df" font-family="Georgia, serif" font-size="76" font-weight="700">Money</text>
+  <text x="82" y="312" fill="#fff8df" font-family="Georgia, serif" font-size="76" font-weight="700">Moves</text>
+  <text x="82" y="802" fill="#fff8df" font-family="Arial, sans-serif" font-size="28" font-weight="900" letter-spacing="3">FINANCE  CULTURE  WORK</text>
+</svg>
